@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Нормативна база 2026–2027 н. р.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@500;900&display=swap');
+:root{color-scheme:dark;--k:#0a0a0a;--y:#ffd400;--w:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--k);color:var(--w);font:16px/1.45 Unbounded,"Arial Black",sans-serif;font-weight:500}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:14px 18px;border-bottom:2px solid var(--y)}
+button{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;font:inherit;font-size:13px;font-weight:900;text-align:left;cursor:pointer;background:var(--k);color:var(--y);border:2px solid var(--y);border-radius:8px;box-shadow:3px 3px 0 var(--y);transition:transform 0.1s,box-shadow 0.1s}
+button b{font-size:16px;font-weight:900;line-height:1}
+button:hover,button[aria-pressed=true]{background:var(--y);color:var(--k)}
+button:active{transform:translate(3px,3px);box-shadow:none}
+main{padding:0 18px 36px}
+h2{color:var(--y);font-size:clamp(20px,4vw,32px);font-weight:900;margin:26px 0 12px;overflow-wrap:anywhere}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+li{display:flex}
+a{flex:1;display:block;padding:16px;background:var(--y);color:var(--k);border-radius:10px;text-decoration:none;font-weight:900;border:3px solid var(--y);font-size:15px}
+a:hover{background:var(--k);color:var(--y)}
+small{display:block;margin-top:8px;font-size:12px;font-weight:500;line-height:1.35}
+:focus-visible{outline:4px solid var(--w);outline-offset:3px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<nav id="nav" aria-label="Розділи"></nav>
+<main id="list"></main>
+<script>
+const R='https://zakon.rada.gov.ua/laws/show/';
+const P='-%D0%BF#Text';
+const MON='https://mon.gov.ua/osvita-2/zagalna-serednya-osvita/osvitni-programi/modelni-navchalni-programi-dlya-5-9-klasiv-novoi-ukrainskoi-shkoli-zaprovadzhuyutsya-poetapno-z-2022-roku';
+
+// [назва, реквізити, реальне пряме посилання]
+const data=[
+['Закони України та міжнародні акти',[
+  ['Закон «Про освіту»','від 05.09.2017 № 2145-VIII (зі змінами)',R+'2145-19#Text'],
+  ['Закон «Про повну загальну середню освіту»','від 16.01.2020 № 463-IX (зі змінами)',R+'463-20#Text'],
+  ['Закон «Про охорону дитинства»','від 26.04.2001 № 2402-III (зі змінами)',R+'2402-14#Text'],
+  ['Закон «Про основи соціальної захищеності осіб з інвалідністю в Україні»','від 21.03.1991 № 875-XII (зі змінами)',R+'875-12#Text'],
+  ['Конвенція ООН про права осіб з інвалідністю','ратифікована Законом від 16.12.2009 № 1767-VI',R+'995_g71#Text']
+]],
+['Державні стандарти',[
+  ['Державний стандарт базової середньої освіти','постанова КМУ від 30.09.2020 № 898 (зі змінами)',R+'898-2020'+P],
+  ['Державний стандарт базової і повної загальної середньої освіти','постанова КМУ від 23.11.2011 № 1392 (зі змінами)',R+'1392-2011'+P]
+]],
+['Діяльність спеціальної школи',[
+  ['Положення про спеціальну школу','постанова КМУ від 06.03.2019 № 221 (зі змінами)',R+'221-2019'+P],
+  ['Навчання осіб з особливими освітніми потребами у 2026/2027 н. р.','лист МОН від 31.08.2026 № 1/18599-26 (PDF)','https://znayshov.com/FR/58758/List_18599.pdf']
+]],
+['Програми з математики (порушення зору)',[
+  ['Усі модельні програми 5–9 класів (сайт МОН)','програми ЗЗСО адаптують під порушення зору',MON],
+  ['Істер О. С. «Математика», 5–6 класи','наказ МОН від 12.07.2021 № 795 (PDF)','https://mon.gov.ua/static-objects/mon/sites/1/zagalna%20serednya/Navchalni.prohramy/2021/14.07/Model.navch.prohr.5-9.klas.NUSH-poetap.z.2022/Matem.osv.galuz-5-6.kl/Matem.5-6.kl.Ister.14.07.pdf'],
+  ['Істер О. С. «Математика» (інтегрований курс), 7–9 класи','наказ МОН від 06.09.2023 № 1090 (PDF)','https://mon.gov.ua/static-objects/mon/sites/1/zagalna%20serednya/Navchalni.prohramy/2023/Model.navch.prohr.5-9.klas/Matem.osv.galuz-2023/Matematyka.7-9.kl.intehrovanyy.kurs-Ister-12.09.2023.pdf']
+]],
+['Викладання та оцінювання',[
+  ['Рекомендації щодо викладання предметів у 2026/2027 н. р.','лист МОН від 17.08.2026 № 1/17756-26','https://mon.gov.ua/npa/pro-instruktyvno-metodychni-rekomendatsii-shchodo-vykladannia-navchalnykh-predmetiv-intehrovanykh-kursiv-u-zakladakh-zahalnoi-serednoi-osvity-u-20262027-navchalnomu-rotsi'],
+  ['Система та загальні критерії оцінювання','наказ МОН від 04.05.2026 № 722 (зі змінами)',R+'z0922-26#Text'],
+  ['Оцінювання у 5–9 класах','наказ МОН від 14.08.2026 № 1427 (у ред. від 02.12.2026 № 2072)','https://osvita.ua/legislation/Ser_osv/98324/']
+]],
+['Професійна діяльність, безпека, кабінет',[
+  ['Положення про атестацію педагогічних працівників','наказ МОН від 09.09.2022 № 805 (зі змінами)',R+'z1649-22#Text'],
+  ['Порядок підвищення кваліфікації педагогічних працівників','постанова КМУ від 21.08.2019 № 800 (зі змінами)',R+'800-2019'+P],
+  ['Санітарний регламент для закладів загальної середньої освіти','наказ МОЗ від 25.09.2020 № 2205 (зі змінами)',R+'z1111-20#Text'],
+  ['Положення про охорону праці та безпеку життєдіяльності','наказ МОН від 26.12.2017 № 1669',R+'z0100-18#Text'],
+  ['Інструкція з діловодства у закладах загальної середньої освіти','наказ МОН від 25.06.2018 № 676',R+'z1028-18#Text'],
+  ['Положення про навчальні кабінети природничо-математичного циклу','наказ МОНмолодьспорту від 14.12.2012 № 1423',R+'z0044-13#Text'],
+  ['Типовий перелік засобів навчання та обладнання','наказ МОН від 29.04.2020 № 574',R+'z0410-20#Text']
+]]
+];
+
+const list=document.getElementById('list'),nav=document.getElementById('nav');
+const el=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e};
+const icons=['§','★','⌂','π','✓','⚑'],short=['Закони','Стандарти','Спеціальна школа','Математика','Оцінювання','Робота й безпека'];
+let cur=-1;
+const buttons=[['∑','Усі документи',-1],...short.map((t,i)=>[icons[i],t,i])].map(([ic,t,i])=>{
+  const b=el('button');b.type='button';b.append(el('b',ic),el('span',t));b.dataset.i=i;
+  b.onclick=()=>{cur=i;show();if(i>=0)list.scrollIntoView({behavior:'smooth'})};
+  nav.append(b);return b});
+const sections=data.map(([title,items])=>{
+  const sec=el('section'),ul=el('ul');sec.append(el('h2',title),ul);
+  for(const [name,meta,url] of items){
+    const li=el('li'),a=el('a',name);
+    a.href=url;
+    a.target='_blank';a.rel='noopener noreferrer';
+    a.append(el('small',meta));li.append(a);ul.append(li);
+  }
+  list.append(sec);return sec});
+function show(){
+  sections.forEach((sec,i)=>{sec.hidden=(cur>=0&&cur!==i)});
+  buttons.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===cur));
+}
+show();
+</script>
+</body>
+</html>
